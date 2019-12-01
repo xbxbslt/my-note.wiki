@@ -1,4 +1,4 @@
-> `<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mycat:server SYSTEM "server.dtd">
 <mycat:server xmlns:mycat="http://io.mycat/">
         <system>
@@ -32,24 +32,19 @@
 </mycat:server>
 
 
+
 <?xml version="1.0"?>
 <!DOCTYPE mycat:schema SYSTEM "schema.dtd">
 <mycat:schema xmlns:mycat="http://io.mycat/">
 	
 	
-	<schema name="t1001" checkSQLschema="false" sqlMaxLimit="100">
-		<table name="user,user_order" dataNode="dn_001" />
+	<schema name="t1001" checkSQLschema="false" sqlMaxLimit="100"  dataNode="dn_001" >
 	</schema>
 	
-	<schema name="t1002" checkSQLschema="false" sqlMaxLimit="100">
-		<table name="user,user_order"  dataNode="dn_002" />
+	<schema name="t1002" checkSQLschema="false" sqlMaxLimit="100"   dataNode="dn_002" >
 	</schema>
-	
-	
 	<dataNode name="dn_001" dataHost="g1host" database="db_001" />
 	<dataNode name="dn_002" dataHost="g1host" database="db_002" />
-	
-	
 	<dataHost name="g1host" maxCon="1000" minCon="10" balance="0"
 			  writeType="0" dbType="mysql" dbDriver="native" switchType="1"  slaveThreshold="100">
 		<heartbeat>select user()</heartbeat>
@@ -58,6 +53,4 @@
 				   password="123456">
 		</writeHost>
 	</dataHost>
-	
 </mycat:schema>
-`
