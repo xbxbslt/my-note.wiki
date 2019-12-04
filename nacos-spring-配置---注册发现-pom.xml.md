@@ -84,8 +84,11 @@
 `
 server.port=666
 spring.cloud.nacos.discovery.server-addr=127.0.0.1:8848
+
 spring.cloud.nacos.config.server-addr=127.0.0.1:8848
+
 spring.application.name=service-example
+
 spring.cloud.nacos.config.file-extension=properties
 `
 
