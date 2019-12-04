@@ -1,5 +1,5 @@
 
-pom.xml
+一 、pom.xml
 `<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -79,7 +79,7 @@ pom.xml
 
 `
 
-bootstrap.properties
+二、 bootstrap.properties
 
 `
 server.port=666
@@ -88,6 +88,67 @@ spring.cloud.nacos.config.server-addr=127.0.0.1:8848
 spring.application.name=service-example
 spring.cloud.nacos.config.file-extension=properties
 `
+
+三、代码
+
+
+`@SpringBootApplication
+@EnableDiscoveryClient
+public class NacosProviderDemoApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(NacosProviderDemoApplication.class, args);
+    }
+
+    @RestController
+    public class EchoController {
+        @GetMapping(value = "/echo2/{string}")
+        public String echo(@PathVariable String string) {
+            return "Hello Nacos Discovery " + string;
+        }
+    }
+}
+`
+
+`
+@RestController
+@RequestMapping("/config")
+@RefreshScope
+public class ConfigController {
+
+    @Value("${cfgvalue:null}")
+    private String useLocalCache;
+
+    /**
+     * http://localhost:666/config/get
+     */
+    @RequestMapping("/get")
+    public String get() {
+        return "useLocalCache > "+useLocalCache;
+    }
+    
+    
+    
+    @Value("${cfgvalue:'sdfsd'}")
+    private String cfgvalue;
+
+    @RequestMapping("/get2")
+    public String getvalue() {
+        return "cfgvalue > "+cfgvalue;
+    }
+    
+}
+`
+
+四、nacos  设置
+
+service-example.properties
+
+useLocalCache=123aa
+cfgvalue=qq234444
+
+
+
 
 
 
