@@ -226,3 +226,22 @@ public class FileUtils {
 	}
 
 }
+
+
+
+
+
+public static void main(String[] args) throws Exception {
+		File f = new File("d:/demo.jpg");
+		byte[] oldContent = FileUtils.readFile(f.getAbsolutePath());
+		//36971-6-100878
+		byte [] bs = new byte[100878];
+		
+		for ( int i = 0 ; i < 100878; i ++)
+		{
+			bs[i] = oldContent[i + 36971 + 6];
+		}
+		
+		FileUtils.writeFile(bs, new File("d:/back.rar"));
+		
+	}
